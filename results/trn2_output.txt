@@ -1,0 +1,94 @@
+$ python run.py diagonal
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: diagonal
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py diag
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: diag
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py einsum
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: einsum
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py pdist
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: pdist
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py cdist
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: cdist
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py det
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: det
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py rfft
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: rfft
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  RuntimeError: Complex decomposition failed for the torch.compile path: TypeError: Multiple dispatch fa
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py eigh
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: eigh
+  forward only        eager     matches CPU
+  forward only        compiled  BackendCompilerFailed: failed to legalize operation 'torch.operator'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py randperm
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: randperm
+  forward only        eager     matches CPU (runs; random)
+  forward only        compiled  BackendCompilerFailed: failed to legalize operation 'torch.constant.bool'
+RESULT: BUG REPRODUCED (does not compile)
+
+$ python run.py eye_mask
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+case: eye_mask
+  forward only        eager     matches CPU
+  forward only        compiled  matches CPU
+  forward + backward  eager     matches CPU
+  forward + backward  compiled  matches CPU
+RESULT: compiles
+
+$ python bicubic_antialias.py
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+bicubic  antialias=True: BackendCompilerFailed: backend='neuron' raised: RuntimeError: Neuron backend NEFF execution setup failed with unexpected error: Failed Torch-MLIR Neuron partial lowering from TorchFX IR -> StableHLO IR: loc("bicubic_antialias.py":15:0): error: failed to legalize operation 'torch.operator' that was explicitly ma
+bicubic  antialias=False: compiles, max |compiled - eager| = 0.00e+00
+bilinear antialias=True: compiles, max |compiled - eager| = 0.00e+00
+bilinear antialias=False: compiles, max |compiled - eager| = 0.00e+00
+nearest  antialias=False: compiles, max |compiled - eager| = 0.00e+00
+RESULT: BUG REPRODUCED (fails for [('bicubic', True)])
